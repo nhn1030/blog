@@ -1,0 +1,102 @@
+
+@font-face {
+  font-family: "Gulim Web";
+  src: url("/fonts/gulim-Regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+
+  unicode-range:
+    U+1100-11FF,
+    U+3130-318F,
+    U+A960-A97F,
+    U+AC00-D7A3,
+    U+D7B0-D7FF;
+}
+
+:root {
+  /* ========================================
+     COLOR SYSTEM
+     ======================================== */
+
+  /* Classic Desktop UI */
+  --color-desktop: #C0C0C0;
+  --color-window: #FFFFFF;
+  --color-surface: #D4D0C8;
+
+  /* Windows Classic Accent */
+  --color-titlebar: #000080;
+  --color-link: #0000AA;
+
+  /* Document Colors */
+  --color-text: #202020;
+  --color-muted: #666666;
+  --color-code-bg: #F1F1F1;
+
+  /* Classic 3D Borders */
+  --color-border-dark: #808080;
+  --color-border-light: #FFFFFF;
+  --color-border-mid: #A0A0A0;
+
+
+  /* ========================================
+     TYPOGRAPHY
+     ======================================== */
+
+  /* English typography + Korean fallback */
+  --font-ui: Tahoma, Arial, "Gulim Web", sans-serif;
+  --font-body: Georgia, "Times New Roman", "Gulim Web", serif;
+  --font-heading: Arial, Helvetica, "Gulim Web", sans-serif;
+  --font-mono: "IBM Plex Mono", "Courier New", monospace;
+
+  /* Korean font */
+  --font-korean: "Gulim Web", sans-serif;
+
+
+  /* ========================================
+     FONT SIZES
+     ======================================== */
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+
+  /* ========================================
+     SPACING
+     ======================================== */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+
+  /* ========================================
+     LAYOUT
+     ======================================== */
+
+  --layout-width: 100%;
+  --layout-padding: 32px;
+  --sidebar-width: 240px;
+
+
+  /* ========================================
+     BORDERS & EFFECTS
+     ======================================== */
+
+  --border-width: 1px;
+  --border-classic-width: 2px;
+  --radius-none: 0;
+  --radius-small: 2px;
+
+  --shadow-window:
+    1px 1px 0 var(--color-border-dark),
+    -1px -1px 0 var(--color-border-light);
+}

@@ -1,16 +1,108 @@
+
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .filter((post) => !post.data.draft)
+  .sort(
+    (a, b) =>
+      b.data.pubDate.getTime() - a.data.pubDate.getTime()
+  );
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <section class="intro">
+    <h1>고민만하다 이제야 만든 아카이브.</h1>
+    <p>
+      기술을 살펴보고, 만들어 보고, 알게 된 것들을 기록헙니다. 
+      <br />
+      언젠가 쓸모 있겠죠.
+    </p>
+  </section>
+
+  <section class="feed" id="documents">
+    <div class="section-heading">
+      <span>기록 보관소</span>
+      <span>{posts.length}개의 기록</span>
+    </div>
+
+    <div class="document-list">
+      {posts.length > 0 ? (
+        posts.map((post) => (
+          <article class="document-row">
+            <span class="document-id">
+              {post.data.docId}
+            </span>
+
+            <div class="document-info">
+              <a href={`/posts/${post.id}/`}>
+                {post.data.title}
+              </a>
+              <p>{post.data.description}</p>
+            </div>
+
+            <time class="document-date">
+              {post.data.pubDate.toISOString().slice(0, 10)}
+            </time>
+          </article>
+        ))
+      ) : (
+        <p class="empty-state">
+          아직 등록된 기록이 없습니다.
+        </p>
+      )}
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <span>iamnhn</span>
+    <span>호기심으로 시작해서 기록으로 남깁니다.</span>
+  </footer>
+</BaseLayout>
+
+<style>
+  .intro {
+    padding: 26px 8px 20px;
+  }
+
+  .intro h1 {
+    font-size: 19px;
+    margin: 0 0 5px;
+  }
+
+  .intro p {
+    color: #777;
+    margin: 0;
+  }
+
+  .feed {
+    padding: 0 8px;
+  }
+
+  .section-heading {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 7px;
+    color: #777;
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  .empty-state {
+    color: #888;
+    padding: 12px 0;
+  }
+
+  .site-footer {
+    border-top: 2px solid var(--color-titlebar);
+    margin-top: 30px;
+    padding: 12px 8px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+</style>

@@ -1,0 +1,58 @@
+
+<nav class="menu-bar" aria-label="주요 메뉴">
+  <div class="menu-items">
+    <a href="/" class="menu-item">파일</a>
+    <a href="/#documents" class="menu-item">문서</a>
+    <a href="/#laboratory" class="menu-item">실험실</a>
+    <a href="/#about" class="menu-item">소개</a>
+  </div>
+
+  <span class="menu-version">IAMNHN ARCHIVE / 1.0</span>
+</nav>
+
+<style>
+  .menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 34px;
+    padding: 3px 8px;
+
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border-dark);
+
+    font-family: var(--font-ui);
+    font-size: 12px;
+  }
+
+  .menu-items {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .menu-item {
+    display: inline-block;
+    padding: 4px 10px;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .menu-item:hover {
+    background: var(--color-titlebar);
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .menu-version {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+  }
+
+  @media (max-width: 520px) {
+    .menu-version {
+      display: none;
+    }
+  }
+</style>

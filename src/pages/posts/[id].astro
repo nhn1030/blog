@@ -1,0 +1,165 @@
+
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({
+      params: { id: post.id },
+      props: { post },
+    }));
+}
+
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+
+const documentTypeLabels = {
+  research: '연구 기록',
+  laboratory: '실습 기록',
+  architecture: '아키텍처',
+};
+
+const verificationLabels = {
+  verified: '검증 완료',
+  documented: '문서화',
+  analyzed: '분석 완료',
+  proposed: '제안',
+};
+
+const documentType =
+  post.data.documentType ??
+  (post.data.category === 'LAB' ? 'laboratory' : 'research');
+---
+
+<BaseLayout title={`${post.data.title} — IAMNHN`}>
+  <article class="document">
+    <header class="document-header">
+      <span class="document-id">{post.data.docId}</span>
+
+      <h1 class="document-title">
+        {post.data.title}
+      </h1>
+
+      <p class="document-abstract">
+        {post.data.description}
+      </p>
+
+      <div class="document-meta">
+        <span>분류: {post.data.category}</span>
+        <span>
+          게시일: {post.data.pubDate.toISOString().slice(0, 10)}
+        </span>
+      </div>
+
+      <div class="document-metadata">
+        <div class="metadata-item">
+          <span>문서 유형</span>
+          <strong>{documentTypeLabels[documentType]}</strong>
+        </div>
+
+        <div class="metadata-item">
+          <span>개정 번호</span>
+          <strong>{post.data.revision}</strong>
+        </div>
+
+        <div class="metadata-item">
+          <span>상태</span>
+          <strong>{post.data.draft ? '초안' : '게시됨'}</strong>
+        </div>
+
+        <div class="metadata-item">
+          <span>최종 수정일</span>
+          <strong>
+            {(post.data.updatedDate ?? post.data.pubDate)
+              .toISOString()
+              .slice(0, 10)}
+          </strong>
+        </div>
+      </div>
+
+      {post.data.verification.length > 0 && (
+        <div class="verification-section">
+          <span class="verification-title">검증 상태</span>
+
+          {post.data.verification.map((item) => (
+            <div class="verification-item">
+              <strong>{verificationLabels[item.type]}</strong>
+              <span>{item.description}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <nav class="document-toc">
+      <div class="document-toc-title">목차</div>
+
+      <ol>
+        {headings.map((heading) => (
+          <li class={`toc-level-${heading.depth}`}>
+            <a href={`#${heading.slug}`}>
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    <div class="document-body">
+      <Content />
+    </div>
+
+    <footer class="document-references">
+      <a href="/">← 기록 보관소로 돌아가기</a>
+    </footer>
+  </article>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('.document-body pre').forEach((pre) => {
+    const code = pre.querySelector('code');
+    if (!code) return;
+
+    const language =
+      pre.dataset.language ||
+      code.dataset.language ||
+      'TEXT';
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'code-block';
+
+    const header = document.createElement('div');
+    header.className = 'code-header';
+
+    const label = document.createElement('span');
+    label.className = 'code-language';
+    label.textContent = language.toUpperCase();
+
+    const button = document.createElement('button');
+    button.className = 'code-copy';
+    button.type = 'button';
+    button.textContent = '복사';
+
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.innerText);
+        button.textContent = '복사 완료';
+
+        setTimeout(() => {
+          button.textContent = '복사';
+        }, 1500);
+      } catch {
+        button.textContent = '실패';
+      }
+    });
+
+    header.append(label, button);
+
+    pre.parentNode.insertBefore(wrapper, pre);
+    wrapper.append(header, pre);
+  });
+</script>

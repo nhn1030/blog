@@ -1,0 +1,470 @@
+
+/* ========================================
+   DOCUMENT HEADER
+   ======================================== */
+
+.document-header {
+  max-width: 900px;
+  margin-bottom: var(--space-6);
+  min-width: 0;
+}
+
+.document-id {
+  display: inline-block;
+  margin-bottom: var(--space-2);
+
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+}
+
+.document-title {
+  margin-bottom: var(--space-3);
+
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.document-abstract {
+  max-width: 760px;
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  line-height: 1.8;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   DOCUMENT METADATA
+   ======================================== */
+
+.document-metadata {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: var(--space-4);
+
+  border-top: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+  background: #F7F7F7;
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  min-width: 0;
+
+  border-right: 1px solid #DDDDDD;
+}
+
+.metadata-item:last-child {
+  border-right: 0;
+}
+
+.metadata-item span {
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.metadata-item strong {
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   VERIFICATION STATUS
+   ======================================== */
+
+.verification-section {
+  margin-top: var(--space-4);
+  padding: 12px;
+
+  border: 1px solid var(--color-border-mid);
+  background: #FAFAFA;
+}
+
+.verification-title {
+  display: block;
+  margin-bottom: 10px;
+
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+
+.verification-item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 5px 0;
+
+  font-family: var(--font-ui);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.verification-item + .verification-item {
+  border-top: 1px dotted #CCCCCC;
+}
+
+.verification-item strong {
+  flex: 0 0 100px;
+
+  color: var(--color-titlebar);
+  font-family: var(--font-ui);
+  font-size: 10px;
+}
+
+.verification-item span {
+  color: var(--color-muted);
+  overflow-wrap: anywhere;
+}
+
+
+/* ========================================
+   RESPONSIVE METADATA
+   ======================================== */
+
+@media (max-width: 640px) {
+  .document-metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metadata-item:nth-child(2) {
+    border-right: 0;
+  }
+
+  .metadata-item:nth-child(-n+2) {
+    border-bottom: 1px solid #DDDDDD;
+  }
+
+  .verification-item {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
+
+/* ========================================
+   TABLE OF CONTENTS
+   ======================================== */
+
+.document-toc {
+  max-width: 760px;
+  margin: var(--space-6) 0;
+  padding: var(--space-4);
+
+  background: var(--color-code-bg);
+  border: 1px solid var(--color-border-mid);
+
+  font-family: var(--font-ui);
+}
+
+.document-toc-title {
+  margin-bottom: var(--space-3);
+
+  color: var(--color-titlebar);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.document-toc ol {
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.document-toc li {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   DOCUMENT BODY
+   ======================================== */
+
+.document-body {
+  max-width: 800px;
+  min-width: 0;
+
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.9;
+
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.document-body h2 {
+  margin-top: var(--space-7);
+  margin-bottom: var(--space-3);
+
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-mid);
+
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.document-body h3 {
+  margin-top: var(--space-5);
+  margin-bottom: var(--space-2);
+
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.document-body p {
+  margin-bottom: var(--space-4);
+}
+
+.document-body strong {
+  font-weight: 700;
+}
+
+.document-body blockquote {
+  margin: var(--space-5) 0;
+  padding: var(--space-3) var(--space-4);
+
+  background: var(--color-code-bg);
+  border-left: 3px solid var(--color-titlebar);
+}
+
+.document-body ul,
+.document-body ol {
+  padding-left: var(--space-5);
+}
+
+.document-body li {
+  margin-bottom: var(--space-2);
+}
+
+
+/* ========================================
+   DOCUMENT IMAGES
+   ======================================== */
+
+.document-body img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: var(--space-5) auto;
+
+  border: 1px solid var(--color-border-mid);
+}
+
+.document-body figure {
+  max-width: 100%;
+  margin: var(--space-5) 0;
+  min-width: 0;
+}
+
+.document-body figure img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.document-body figcaption {
+  margin-top: var(--space-2);
+
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+/* ========================================
+   TABLES
+   ======================================== */
+
+.document-body table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: var(--space-5) 0;
+
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.document-body th,
+.document-body td {
+  padding: 8px 12px;
+  border: 1px solid var(--color-border-mid);
+  text-align: left;
+}
+
+.document-body th {
+  background: var(--color-surface);
+  font-weight: bold;
+}
+
+
+/* ========================================
+   CODE BLOCKS
+   ======================================== */
+
+.code-block {
+  max-width: 100%;
+  min-width: 0;
+  margin: var(--space-4) 0;
+  overflow: hidden;
+
+  border: 1px solid var(--color-border-mid);
+  background: var(--color-code-bg);
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 32px;
+  padding: 4px 10px;
+
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-mid);
+
+  font-family: var(--font-ui);
+  font-size: 11px;
+}
+
+.code-language {
+  color: var(--color-text);
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+.code-copy {
+  padding: 3px 9px;
+
+  background: var(--color-window);
+  border: 1px solid var(--color-border-dark);
+
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  font-size: 10px;
+
+  cursor: pointer;
+}
+
+.code-copy:hover {
+  background: var(--color-titlebar);
+  color: #FFFFFF;
+}
+
+.code-copy:active {
+  border-color:
+    var(--color-border-dark)
+    var(--color-border-light)
+    var(--color-border-light)
+    var(--color-border-dark);
+}
+
+.document-body pre {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0;
+  padding: var(--space-4);
+
+  background: var(--color-code-bg);
+  border: 0;
+
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+.document-body pre code {
+  font-family: var(--font-mono);
+  font-size: inherit;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.document-body :not(pre) > code {
+  padding: 2px 5px;
+
+  background: var(--color-code-bg);
+  border: 1px solid #DDDDDD;
+
+  font-family: var(--font-mono);
+  word-break: break-word;
+}
+
+
+/* ========================================
+   REFERENCES
+   ======================================== */
+
+.document-references {
+  max-width: 800px;
+  margin-top: var(--space-7);
+  padding-top: var(--space-4);
+
+  border-top: 2px solid var(--color-border-dark);
+}
+
+.document-references h2 {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+}
+
+.document-references li {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.7;
+}
+
+
+/* ========================================
+   MOBILE DOCUMENT LAYOUT
+   ======================================== */
+
+@media (max-width: 640px) {
+  .document-body {
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .document-body pre {
+    padding: 12px;
+    font-size: 12px;
+  }
+
+  .document-toc {
+    padding: 12px;
+  }
+}

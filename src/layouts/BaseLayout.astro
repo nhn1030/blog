@@ -1,0 +1,47 @@
+
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'IAMNHN',
+  description = '',
+} = Astro.props;
+
+import '../styles/tokens.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import MenuBar from '../components/MenuBar.astro';
+import '../styles/document.css';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#C0C0C0" />
+
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <title>{title}</title>
+  </head>
+
+  <body>
+    <main class="site-window">
+      <Header />
+      <MenuBar />
+
+      <div class="site-content">
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>
