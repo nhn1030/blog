@@ -1,7 +1,7 @@
 ---
 docId: "SYS-2026-001"
 title: "개발에 벽 느낀 사람의 OSTEP 정독기"
-description: ""
+description: "백엔드 개발자의 창업기, 인프라 땜빵을 거쳐 데이터센터까지 오게 된 이유와 OSTEP"
 
 pubDate: 2026-12-14
 updatedDate: 2026-12-14
